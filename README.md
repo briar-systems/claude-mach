@@ -13,7 +13,7 @@ claude plugin marketplace add briar-systems/claude-mach@main
 claude plugin install mach@mach
 ```
 
-It needs `mach` on `PATH`, at a release that ships `mach skill`.
+It needs `mach` 7.15.0 or later on `PATH`.
 
 ## Other agents
 
