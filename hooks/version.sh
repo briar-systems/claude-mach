@@ -1,8 +1,9 @@
 #!/bin/sh
-# in a mach project, warn when the installed compiler is another major than the skill was written against
+# in a mach project, note when the compiler is missing or predates `mach skill`
 [ -f mach.toml ] || exit 0
-skill=$(cat "${CLAUDE_PLUGIN_ROOT}/skills/mach/MACH_VERSION" 2>/dev/null | sed 's/^v//')
-command -v mach >/dev/null 2>&1 || { echo "mach plugin: no mach compiler on PATH, so the mach language server is off"; exit 0; }
-have=$(mach --version 2>/dev/null | head -1)
-[ -n "$skill" ] && [ "${have%%.*}" != "${skill%%.*}" ] && echo "mach plugin: the mach skill describes mach $skill but mach $have is installed. Where they differ, the compiler and doc/language in the mach repository win."
+if ! command -v mach >/dev/null 2>&1; then
+  echo "mach plugin: no mach compiler on PATH, so the mach language server and the mach skill are off"
+elif ! mach skill --help >/dev/null 2>&1; then
+  echo "mach plugin: mach $(mach --version 2>/dev/null | head -1) has no \`mach skill\` command, so the mach skill is empty. Upgrading mach turns it on."
+fi
 exit 0

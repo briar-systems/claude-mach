@@ -1,5 +1,14 @@
 {
   "name": "mach",
-  "owner": { "name": "Briar Systems" },
-  "plugins": [{ "name": "mach", "source": "./", "description": "Mach language server and authoring skill" }]
+  "owner": {
+    "name": "Briar Systems"
+  },
+  "description": "Mach language tooling for Claude Code",
+  "plugins": [
+    {
+      "name": "mach",
+      "source": "./",
+      "description": "Mach language server and skills"
+    }
+  ]
 }
