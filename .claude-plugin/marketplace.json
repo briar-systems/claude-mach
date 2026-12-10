@@ -1,0 +1,5 @@
+{
+  "name": "mach",
+  "owner": { "name": "Briar Systems" },
+  "plugins": [{ "name": "mach", "source": "./", "description": "Mach language server and authoring skill" }]
+}

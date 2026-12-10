@@ -1,0 +1,15 @@
+{
+  "name": "mach",
+  "version": "0.1.0",
+  "description": "Mach for Claude Code: the mach language server (definitions, references, hover, symbols, call hierarchy, diagnostics) and the Mach authoring skill",
+  "author": { "name": "Briar Systems" },
+  "repository": "https://github.com/briar-systems/claude-mach",
+  "license": "MIT",
+  "lspServers": {
+    "mach": {
+      "command": "mach",
+      "args": ["lsp"],
+      "extensionToLanguage": { ".mach": "mach" }
+    }
+  }
+}
